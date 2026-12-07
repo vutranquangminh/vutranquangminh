@@ -71,7 +71,7 @@ export const experience: Role[] = [
     company: "FPT Software",
     url: "https://fptsoftware.com",
     role: "Software Engineer",
-    period: "Jan 2027 — Present",
+    period: "Dec 2026 — Present",
     current: true,
   },
   {
@@ -79,20 +79,20 @@ export const experience: Role[] = [
     companyNote: "Masan Group ecosystem",
     url: "https://newera.inc",
     role: "Junior Full Stack Engineer",
-    period: "Jan 2026 — Dec 2026",
+    period: "Jan 2026 — Nov 2026",
     summary: "Backend, payments and dashboards for AI-powered Smart Coolers and Vending Machines across Masan Group's retail network.",
   },
   {
     company: "TMA Solutions",
     url: "https://www.linkedin.com/company/tma-solutions/",
-    role: "Frontend Developer Intern",
+    role: "Backend Developer",
     period: "Dec 2023 — Dec 2025",
     summary: "Teledeaf: an AI-powered sign-language translation and e-learning platform.",
   },
   {
     company: "Plogg Vietnam",
-    role: "Full Stack Engineer Intern",
-    period: "Jul 2025 — Sep 2025",
+    role: "Frontend Developer Intern",
+    period: "May 2023 — Nov 2023",
     summary: "Connect Verse: an enterprise loyalty and business-networking ecosystem with AI audio tools.",
   },
 ];
@@ -165,7 +165,7 @@ export const projects: Project[] = [
   {
     name: "Connect Verse",
     context: "Plogg Vietnam",
-    period: "2025",
+    period: "2023",
     headline: "An all-in-one enterprise loyalty and business-networking ecosystem with AI audio transcription.",
     points: [
       "Backend services and cross-platform mobile apps for shop catalogs, loyalty vouchers and real-time audio recording with automated AI meeting summaries.",
