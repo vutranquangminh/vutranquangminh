@@ -71,7 +71,7 @@ export const experience: Role[] = [
     company: "FPT Software",
     url: "https://fptsoftware.com",
     role: "Software Engineer",
-    period: "Dec 2026 — Present",
+    period: "Jan 2027 — Present",
     current: true,
   },
   {
@@ -79,20 +79,14 @@ export const experience: Role[] = [
     companyNote: "Masan Group ecosystem",
     url: "https://newera.inc",
     role: "Junior Full Stack Engineer",
-    period: "Oct 2026 — Nov 2026",
+    period: "Jan 2026 — Dec 2026",
     summary: "Backend, payments and dashboards for AI-powered Smart Coolers and Vending Machines across Masan Group's retail network.",
   },
   {
     company: "TMA Solutions",
     url: "https://www.linkedin.com/company/tma-solutions/",
-    role: "Full Stack Engineer",
-    period: "Jan 2026 — Sep 2026",
-  },
-  {
-    company: "TMA Solutions",
-    url: "https://www.linkedin.com/company/tma-solutions/",
     role: "Frontend Developer Intern",
-    period: "Oct 2025 — Dec 2025",
+    period: "Dec 2023 — Dec 2025",
     summary: "Teledeaf: an AI-powered sign-language translation and e-learning platform.",
   },
   {
@@ -118,7 +112,7 @@ export const projects: Project[] = [
   {
     name: "Smart Cooler & Vending",
     context: "NewEra Inc · Masan Group",
-    period: "2026 — now",
+    period: "2026",
     url: "https://newera.inc",
     headline: "An AI-powered smart retail ecosystem with a “scan-face, grab-and-go” shopping experience.",
     metric: { value: "FacePay", label: "biometric checkout + dynamic QR" },
