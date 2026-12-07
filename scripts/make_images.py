@@ -88,10 +88,11 @@ def make_card(avatar: Image.Image, fonts: dict, width: int = 640) -> Image.Image
     d = ImageDraw.Draw(base)
     ink = (230, 230, 233)
 
-    # Issuer slot: the FPT Software logo, the tri-colour FPT mark then the "Software" wordmark.
+    # Issuer slot: the FPT Software logo in the card's platinum (silver tiles, letters cut out), then
+    # the "Software" wordmark. fpt-mono.png is public/assets/logos/fpt.svg rendered in the ink colour.
     issuer = font("Montserrat 700", 5.8 * u)
     ix, iy = 31 * u, H * 0.09
-    mark = Image.open(ASSETS / "logos" / "fpt.png").convert("RGBA")
+    mark = Image.open(ASSETS / "logos" / "fpt-mono.png").convert("RGBA")
     mark = mark.resize((int(5.6 * u * mark.width / mark.height), int(5.6 * u)), Image.LANCZOS)
     base.alpha_composite(mark, (int(ix), int(iy - 0.75 * u)))
     d.text((ix + mark.width + 1.2 * u, iy), "Software", font=issuer, fill=ink, anchor="lt")
