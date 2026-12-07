@@ -21,14 +21,14 @@ export const profile = {
   site: "https://vutranquangminh.vercel.app",
   resume: "/VuTranQuangMinh_CV.pdf",
   intro:
-    "A full-stack engineer with ~1.5 years shipping production systems in smart-retail IoT, AI healthcare and enterprise commerce: Go, Python/Django and Node.js services, React/Next.js web apps, and React Native/Kotlin mobile.",
+    "A full-stack engineer with ~4 years shipping production systems in smart-retail IoT, AI healthcare and enterprise commerce: Go, Python/Django and Node.js services, React/Next.js web apps, and React Native/Kotlin mobile.",
   summary:
-    "Full-stack Software Engineer with ~1.5 years of hands-on experience shipping production systems in smart-retail IoT, AI healthcare and enterprise commerce. I work across the stack: backend services (Go, Python/Django, Node.js, PostgreSQL, Redis), web apps (React, Next.js, TypeScript) and mobile (React Native, Kotlin).",
+    "Full-stack Software Engineer with ~4 years of hands-on experience shipping production systems in smart-retail IoT, AI healthcare and enterprise commerce. I work across the stack: backend services (Go, Python/Django, Node.js, PostgreSQL, Redis), web apps (React, Next.js, TypeScript) and mobile (React Native, Kotlin).",
 };
 
 export const stats = [
-  { value: "~1.5 yrs", label: "Shipping production systems" },
-  { value: "4", label: "Engineering teams" },
+  { value: "~4 yrs", label: "Shipping production systems" },
+  { value: "5", label: "Engineering teams" },
   { value: "<150ms", label: "p95 API latency on a NestJS platform" },
   { value: "IJCA", label: "Published research" },
 ];
@@ -87,13 +87,18 @@ export const experience: Role[] = [
     url: "https://www.linkedin.com/company/tma-solutions/",
     role: "Backend Developer",
     period: "Dec 2023 — Dec 2025",
-    summary: "Teledeaf: an AI-powered sign-language translation and e-learning platform.",
+    summary: "Client platforms: Ravid, an AI healthcare platform (multi-LLM clinical chat, medical document analysis, wearables, secure B2B data exchange), and Teledeaf, AI sign-language translation and e-learning.",
   },
   {
     company: "Plogg Vietnam",
     role: "Frontend Developer Intern",
     period: "May 2023 — Nov 2023",
     summary: "Connect Verse: an enterprise loyalty and business-networking ecosystem with AI audio tools.",
+  },
+  {
+    company: "Apps Cyclone",
+    role: "Backend Developer Intern",
+    period: "Feb 2023 — Apr 2023",
   },
 ];
 
@@ -124,20 +129,6 @@ export const projects: Project[] = [
     stack: ["Go", "gRPC", "REST", "MQTT", "Redis", "PostgreSQL", "Next.js", "TypeScript", "Kotlin"],
   },
   {
-    name: "Ravid",
-    context: "AI healthcare platform",
-    period: "2026",
-    url: "https://ravid.cloud/",
-    headline: "Multi-LLM clinical chat, medical document analysis, wearable integrations and secure B2B partner data exchange.",
-    metric: { value: "RAG", label: "streaming multi-provider LLMs" },
-    points: [
-      "Multi-provider LLM orchestration with streaming and RAG for clinical chat, plus biosignal feature extraction (MNE, NeuroKit2) with PHI stripping.",
-      "Asynchronous processing for wearable sync and heavy medical computations, with real-time WebSocket messaging.",
-      "Secure authentication (WebAuthn / TOTP MFA, custom RBAC), B2B partner APIs and a Stripe billing system managing an AI token/credit ledger.",
-    ],
-    stack: ["Python", "Django", "LangChain", "Qdrant", "Celery", "PostgreSQL", "Redis", "Channels", "Stripe"],
-  },
-  {
     name: "Modular Application Platform",
     context: "Sonami Solution",
     period: "Jan — Aug 2026",
@@ -148,6 +139,20 @@ export const projects: Project[] = [
       "MinIO object storage, Docker Compose environments and end-to-end tests with Playwright.",
     ],
     stack: ["NestJS", "Turborepo", "PostgreSQL", "TypeORM", "Redis", "BullMQ", "MinIO", "Docker", "Playwright"],
+  },
+  {
+    name: "Ravid",
+    context: "TMA Solutions · AI healthcare platform",
+    period: "2025",
+    url: "https://ravid.cloud/",
+    headline: "Multi-LLM clinical chat, medical document analysis, wearable integrations and secure B2B partner data exchange.",
+    metric: { value: "RAG", label: "streaming multi-provider LLMs" },
+    points: [
+      "Multi-provider LLM orchestration with streaming and RAG for clinical chat, plus biosignal feature extraction (MNE, NeuroKit2) with PHI stripping.",
+      "Asynchronous processing for wearable sync and heavy medical computations, with real-time WebSocket messaging.",
+      "Secure authentication (WebAuthn / TOTP MFA, custom RBAC), B2B partner APIs and a Stripe billing system managing an AI token/credit ledger.",
+    ],
+    stack: ["Python", "Django", "LangChain", "Qdrant", "Celery", "PostgreSQL", "Redis", "Channels", "Stripe"],
   },
   {
     name: "Teledeaf",
