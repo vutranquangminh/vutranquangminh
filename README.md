@@ -36,7 +36,7 @@ flowchart LR
 | Timeline                | Role                       | Company           |
 | :---------------------- | :------------------------- | :---------------- |
 | **Dec 2026 — Present**  | Software Engineer          | <img src="public/assets/logos/fpt-software.svg" alt="FPT Software" height="22"> |
-| **Oct 2026 — Nov 2026** | Full Stack Engineer        | **NewEra Inc**    |
+| **Oct 2026 — Nov 2026** | Junior Full Stack Engineer | **NewEra Inc**    |
 | **Jan 2026 — Sep 2026** | Full Stack Engineer        | **TMA Solutions** |
 | **Oct 2025 — Dec 2025** | Frontend Developer Intern  | **TMA Solutions** |
 | **Jul 2025 — Sep 2025** | Full Stack Engineer Intern | **Plogg Vietnam** |
