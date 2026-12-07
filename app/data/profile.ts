@@ -63,17 +63,23 @@ export type Role = {
   role: string;
   period: string;
   current?: boolean;
-  summary: string;
+  summary?: string;
 };
 
 export const experience: Role[] = [
+  {
+    company: "FPT Software",
+    url: "https://fptsoftware.com",
+    role: "Software Engineer",
+    period: "Dec 2026 — Present",
+    current: true,
+  },
   {
     company: "NewEra Inc",
     companyNote: "Masan Group ecosystem",
     url: "https://newera.inc",
     role: "Junior Software Engineer",
-    period: "Oct 2026 — Present",
-    current: true,
+    period: "Oct 2026 — Nov 2026",
     summary: "Backend, payments and dashboards for AI-powered Smart Coolers and Vending Machines across Masan Group's retail network.",
   },
   {

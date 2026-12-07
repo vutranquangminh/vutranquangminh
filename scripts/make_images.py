@@ -88,13 +88,13 @@ def make_card(avatar: Image.Image, fonts: dict, width: int = 640) -> Image.Image
     d = ImageDraw.Draw(base)
     ink = (230, 230, 233)
 
-    # Issuer slot: "NewEra" with its mark at the end, raised.
+    # Issuer slot: the FPT Software logo, the tri-colour FPT mark then the "Software" wordmark.
     issuer = font("Montserrat 700", 5.8 * u)
     ix, iy = 31 * u, H * 0.09
-    d.text((ix, iy), "NewEra", font=issuer, fill=ink, anchor="lt")
-    mark = Image.open(ASSETS / "logos" / "newera-white.png").convert("RGBA")
-    mark = mark.resize((int(5.4 * u), int(5.4 * u * mark.height / mark.width)), Image.LANCZOS)
-    base.alpha_composite(mark, (int(ix + d.textlength("NewEra", font=issuer) + 0.9 * u), int(iy - 2.6 * u)))
+    mark = Image.open(ASSETS / "logos" / "fpt.png").convert("RGBA")
+    mark = mark.resize((int(5.6 * u * mark.width / mark.height), int(5.6 * u)), Image.LANCZOS)
+    base.alpha_composite(mark, (int(ix), int(iy - 0.75 * u)))
+    d.text((ix + mark.width + 1.2 * u, iy), "Software", font=issuer, fill=ink, anchor="lt")
 
     # Contactless mark: four arcs.
     cx, cy, s = 55 * u + 2.9 * u, H * 0.21 + 2.9 * u, 5.8 * u / 24
@@ -141,8 +141,8 @@ def make_og(avatar: Image.Image, fonts: dict) -> Image.Image:
     d.text((x, 214), "Vũ Trần", font=font("Inter 600", 50), fill=(236, 236, 238))
     d.text((x, 272), "Quang Minh", font=font("Inter 600", 50), fill=(236, 236, 238))
     role = font("Inter 500", 24)
-    d.text((x, 350), "Software Developer @ ", font=role, fill=(143, 143, 150))
-    d.text((x + d.textlength("Software Developer @ ", font=role), 350), "NewEra Inc", font=role, fill=(236, 236, 238))
+    d.text((x, 350), "Software Engineer @ ", font=role, fill=(143, 143, 150))
+    d.text((x + d.textlength("Software Engineer @ ", font=role), 350), "FPT Software", font=role, fill=(236, 236, 238))
     return og
 
 

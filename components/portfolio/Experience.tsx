@@ -31,7 +31,7 @@ export default function Experience() {
                 )}
               </h3>
               {job.companyNote && <p className="eyebrow mt-2">{job.companyNote}</p>}
-              <p className="mt-3 max-w-[65ch] text-[15px] leading-relaxed text-muted-foreground">{job.summary}</p>
+              {job.summary && <p className="mt-3 max-w-[65ch] text-[15px] leading-relaxed text-muted-foreground">{job.summary}</p>}
             </div>
           </li>
         ))}

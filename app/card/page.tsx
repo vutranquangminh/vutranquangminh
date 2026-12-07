@@ -31,14 +31,14 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: profile.name,
-  description: `${profile.name} (${profile.nickname}) · Software Developer at NewEra Inc`,
+  description: `${profile.name} (${profile.nickname}) · Software Engineer at FPT Software`,
   // Personal page: never indexed, and never sends its URL to the sites it links to.
   robots: { index: false, follow: false, nocache: true },
   referrer: "no-referrer",
   alternates: { canonical: null },
   openGraph: {
     title: `${profile.name} (${profile.nickname})`,
-    description: "Software Developer @ NewEra Inc · tap to connect",
+    description: "Software Engineer @ FPT Software · tap to connect",
     url: cardPath(),
     images: [{ url: "/assets/og.png", width: 1200, height: 630 }],
   },
@@ -56,7 +56,7 @@ const BRAND: Record<SocialIcon, React.ComponentType<{ className?: string; weight
   telegram: TelegramLogoIcon,
 };
 
-const EMAIL_LOGO: Record<string, string> = { newera: "/assets/logos/newera.svg", hcmut: "/assets/logos/hcmut.png" };
+const EMAIL_LOGO: Record<string, string> = { fpt: "/assets/logos/fpt.svg", newera: "/assets/logos/newera.svg", hcmut: "/assets/logos/hcmut.png" };
 
 /* ------------------------------------------------------------------ building blocks */
 
@@ -156,8 +156,8 @@ export default async function ContactCardPage() {
               <div className="min-w-0">
                 <h1 className="text-[clamp(20px,5.8vw,24px)] leading-tight font-semibold tracking-tight text-balance">{profile.name}</h1>
                 <p className="text-sm text-muted-foreground">
-                  Software Developer @{" "}
-                  <a href="https://newera.inc" target="_blank" rel="noopener noreferrer" className="font-medium whitespace-nowrap text-foreground">NewEra Inc</a>
+                  Software Engineer @{" "}
+                  <a href="https://fptsoftware.com" target="_blank" rel="noopener noreferrer" className="font-medium whitespace-nowrap text-foreground">FPT Software</a>
                 </p>
               </div>
             </div>

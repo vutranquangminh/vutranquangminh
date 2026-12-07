@@ -13,6 +13,7 @@ const CACHE = `nfc-card-${VERSION}`;
 const PRECACHE = [
   '/',
   '/assets/avatar.jpg',
+  '/assets/logos/fpt.svg',
   '/assets/logos/newera.svg',
   '/assets/logos/hcmut.png',
   '/assets/logos/vietcombank.png',

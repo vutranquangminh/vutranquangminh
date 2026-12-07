@@ -12,7 +12,7 @@ export type PrivateEmail = {
   label: string;
   address: string;
   /** Chip logo: a file in /public/assets/logos (without extension) or "gmail". */
-  logo: "newera" | "hcmut" | "gmail";
+  logo: "fpt" | "newera" | "hcmut" | "gmail";
   /** vCard TYPE parameter, e.g. "INTERNET,WORK,PREF". */
   vcardType: string;
 };

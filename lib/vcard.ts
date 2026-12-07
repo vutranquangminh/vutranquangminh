@@ -15,12 +15,12 @@ export function buildVCard(card: PrivateCard): string {
     `FN:${profile.name}`,
     `NICKNAME:${profile.nickname}`,
     `BDAY:${card.birthday}`,
-    "ORG:NewEra Inc",
-    "TITLE:Software Developer",
+    "ORG:FPT Software",
+    "TITLE:Software Engineer",
     `TEL;TYPE=CELL,VOICE:${profile.phoneHref.replace("tel:", "")}`,
   ];
 
-  // NewEra first (preferred), then the public work Gmail, then the rest.
+  // The work email first (preferred), then the public work Gmail, then the rest.
   const [primary, ...others] = card.emails;
   if (primary) lines.push(`EMAIL;TYPE=${primary.vcardType}:${primary.address}`);
   lines.push(`EMAIL;TYPE=INTERNET,WORK:${profile.email}`);
