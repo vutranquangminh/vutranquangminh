@@ -34,7 +34,7 @@ export default function Navbar() {
     >
       <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#top" className="flex items-baseline gap-2">
-          <span className="silver-text font-script text-[34px] leading-none">{profile.nickname}</span>
+          <span className="silver-text font-heading text-[22px] leading-none font-semibold tracking-[-0.02em]">{profile.nickname}</span>
           <span className="eyebrow hidden sm:inline">VTQ Minh</span>
         </a>
 
@@ -64,7 +64,7 @@ export default function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[min(320px,85vw)] border-line bg-ink px-6">
               <SheetHeader className="px-0">
-                <SheetTitle className="silver-text w-fit font-script text-4xl font-normal">{profile.nickname}</SheetTitle>
+                <SheetTitle className="silver-text w-fit font-heading text-2xl font-semibold tracking-[-0.02em]">{profile.nickname}</SheetTitle>
                 <SheetDescription className="eyebrow">{profile.title}</SheetDescription>
               </SheetHeader>
               <ul className="flex flex-col">

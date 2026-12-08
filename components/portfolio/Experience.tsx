@@ -1,12 +1,13 @@
 import { Badge } from "@/components/ui/badge";
 import SectionHeading, { Section } from "./SectionHeading";
+import TechBadge from "./TechBadge";
 import { experience } from "@/app/data/profile";
 import { cn } from "@/lib/utils";
 
 export default function Experience() {
   return (
     <Section id="experience">
-      <SectionHeading eyebrow="Experience" title={<>Four teams, <span className="silver-text">all in production.</span></>} />
+      <SectionHeading eyebrow="Experience" title={<>Five teams, <span className="silver-text">all in production.</span></>} />
       <ol className="mt-12 border-l border-line">
         {experience.map((job) => (
           <li key={job.company + job.period} className="relative grid gap-2 py-7 pl-8 sm:grid-cols-[200px_1fr] sm:gap-8 sm:pl-10">
@@ -32,6 +33,15 @@ export default function Experience() {
               </h3>
               {job.companyNote && <p className="eyebrow mt-2">{job.companyNote}</p>}
               {job.summary && <p className="mt-3 max-w-[65ch] text-[15px] leading-relaxed text-muted-foreground">{job.summary}</p>}
+              {job.stack && (
+                <ul aria-label="Stack" className="mt-4 flex flex-wrap gap-1.5">
+                  {job.stack.map((t) => (
+                    <li key={t}>
+                      <TechBadge>{t}</TechBadge>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </li>
         ))}

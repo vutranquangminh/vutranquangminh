@@ -38,7 +38,7 @@ def circle(img: Image.Image, size: int) -> Image.Image:
 
 def download_fonts(folder: pathlib.Path) -> dict:
     """Fetch static TTFs from Google Fonts (Pillow cannot read the site's woff2 files)."""
-    css_url = ("https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Pinyon+Script"
+    css_url = ("https://fonts.googleapis.com/css2?family=Inter:wght@500;600"
                "&family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,800")
     css = urllib.request.urlopen(urllib.request.Request(css_url, headers={"User-Agent": "curl/8"})).read().decode()
     fonts = {}
@@ -103,15 +103,15 @@ def make_card(avatar: Image.Image, fonts: dict, width: int = 640) -> Image.Image
         rr = r * s * 1.0
         d.arc((cx - 7 * s - rr, cy - rr, cx - 7 * s + rr, cy + rr), -42, 42, fill=ink, width=max(2, int(2.2 * s)))
 
-    # Script name, chip, number, birthday, holder, network slot.
-    d.text((15 * u, H * 0.355), "William", font=font("Pinyon Script 400", 16.5 * u), fill=(220, 220, 224), anchor="lt")
+    # Name, chip, number, career start, holder, network slot.
+    d.text((15 * u, H * 0.39), "William", font=font("Montserrat 500", 10.5 * u), fill=(220, 220, 224), anchor="lt")
     d.rounded_rectangle((8 * u, H * 0.635, 19 * u, H * 0.635 + 8.4 * u), radius=int(1.3 * u), fill=(204, 204, 209), outline=(128, 128, 135))
     tracked_text(d, (24.5 * u, H * 0.632), "0866 191 104", font("Montserrat 300", 6.3 * u), ink, 0.07)
     small = font("Montserrat 500", 1.35 * u)
     # Public images show the career start, like the portfolio card; the birthday stays private.
     d.text((38 * u, H * 0.765), "SHIPPING", font=small, fill=(185, 185, 190), anchor="ra")
     d.text((38 * u, H * 0.765 + 1.6 * u), "SINCE", font=small, fill=(185, 185, 190), anchor="ra")
-    tracked_text(d, (38 * u + 1.2 * u, H * 0.765), "04/2025", font("Montserrat 300", 3.1 * u), ink, 0.08)
+    tracked_text(d, (38 * u + 1.2 * u, H * 0.765), "02/2023", font("Montserrat 300", 3.1 * u), ink, 0.08)
     holder = font("Montserrat 400", 3.7 * u)
     tracked_text(d, (8 * u, H - H * 0.055 - 3.7 * u * 1.2), "VU TRAN QUANG MINH", holder, ink, 0.17)
     dev = font("Montserrat 800 italic", 9 * u)

@@ -19,7 +19,7 @@ export default function Hero() {
 
         <p className="mt-6 max-w-[60ch] text-[17px] leading-relaxed text-muted-foreground">
           Hi, I&apos;m <span className="text-foreground">{profile.name}</span>, or{" "}
-          <span className="font-script text-2xl text-silver">{profile.nickname}</span>. {profile.intro}
+          <span className="text-foreground">{profile.nickname}</span>. {profile.intro}
         </p>
 
         <div className="mt-9 flex flex-wrap gap-3">

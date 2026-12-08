@@ -56,7 +56,7 @@ export default function Projects() {
       <SectionHeading
         eyebrow="Selected work"
         title={<>Systems people <span className="silver-text">pay, heal and learn</span> with.</>}
-        intro="Production work from four teams and one platform build: payments that reconcile, AI that streams, and interfaces that hold 60fps."
+        intro="Production work from five teams and one platform build: payments that reconcile, AI that streams, and interfaces that hold 60fps."
       />
       <div className="mt-12 grid gap-5 lg:grid-cols-2">
         {projects.map((p, i) => (

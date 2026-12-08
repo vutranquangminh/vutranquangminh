@@ -11,7 +11,7 @@ export const profile = {
   title: "Full-Stack Software Engineer",
   location: "Ho Chi Minh City, Vietnam",
   // Shown on the public card instead of the (private) birthday.
-  careerStart: "04/2025",
+  careerStart: "02/2023",
   email: "vutranquangminh.dev@gmail.com",
   phone: "+84 866 191 104",
   phoneHref: "tel:+84866191104",
@@ -27,9 +27,9 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "~4 yrs", label: "Shipping production systems" },
+  { value: "~4 yrs", label: "In production" },
   { value: "5", label: "Engineering teams" },
-  { value: "<150ms", label: "p95 API latency on a NestJS platform" },
+  { value: "<150ms", label: "p95 API latency" },
   { value: "IJCA", label: "Published research" },
 ];
 
@@ -64,6 +64,7 @@ export type Role = {
   period: string;
   current?: boolean;
   summary?: string;
+  stack?: string[];
 };
 
 export const experience: Role[] = [
@@ -81,6 +82,7 @@ export const experience: Role[] = [
     role: "Junior Full Stack Engineer",
     period: "Jan 2026 — Nov 2026",
     summary: "Backend, payments and dashboards for AI-powered Smart Coolers and Vending Machines across Masan Group's retail network.",
+    stack: ["Go", "gRPC", "MQTT", "PostgreSQL", "Next.js", "Kotlin"],
   },
   {
     company: "TMA Solutions",
@@ -88,12 +90,14 @@ export const experience: Role[] = [
     role: "Backend Developer",
     period: "Dec 2023 — Dec 2025",
     summary: "Client platforms: Ravid, an AI healthcare platform (multi-LLM clinical chat, medical document analysis, wearables, secure B2B data exchange), and Teledeaf, AI sign-language translation and e-learning.",
+    stack: ["Python", "Django", "LangChain", "Qdrant", "Celery", "React"],
   },
   {
     company: "Plogg Vietnam",
     role: "Frontend Developer Intern",
     period: "May 2023 — Nov 2023",
     summary: "Connect Verse: an enterprise loyalty and business-networking ecosystem with AI audio tools.",
+    stack: ["React Native", "Node.js", "Express.js", "Dify"],
   },
   {
     company: "Apps Cyclone",

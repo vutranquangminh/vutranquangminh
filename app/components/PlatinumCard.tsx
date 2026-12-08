@@ -124,7 +124,7 @@ export default function PlatinumCard({ dateLabel = ["SHIPPING", "SINCE"], dateVa
             <path d="M5.5 10.2a2.6 2.6 0 0 1 0 3.6M9 7.8a6 6 0 0 1 0 8.4M12.5 5.4a9.4 9.4 0 0 1 0 13.2M16 3a12.8 12.8 0 0 1 0 18" />
           </svg>
 
-          <p className="absolute top-[35.5%] left-[15%] font-script text-[16.5cqw] leading-none whitespace-nowrap text-[#dcdce0] [text-shadow:0_.2cqw_.3cqw_rgb(0_0_0/.35)]">
+          <p className="absolute top-[39%] left-[15%] font-display text-[10.5cqw] leading-none font-medium tracking-[-0.02em] whitespace-nowrap text-[#dcdce0] [text-shadow:0_.2cqw_.3cqw_rgb(0_0_0/.35)]">
             {profile.nickname}
           </p>
 

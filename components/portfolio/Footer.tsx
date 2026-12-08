@@ -7,7 +7,7 @@ export default function Footer() {
       <Separator className="bg-line" />
       <div className="flex flex-col items-start justify-between gap-6 pt-8 sm:flex-row sm:items-center">
         <div className="flex items-baseline gap-3">
-          <span className="silver-text font-script text-3xl leading-none">{profile.nickname}</span>
+          <span className="silver-text font-heading text-xl leading-none font-semibold tracking-[-0.02em]">{profile.nickname}</span>
           <span className="eyebrow">{profile.nameAscii}</span>
         </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">

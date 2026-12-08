@@ -5,7 +5,7 @@
 /*
  * "Platinum" design system for the whole site (portfolio at / and the private contact card):
  * near-black page, graphite surfaces, brushed-silver accents, Montserrat for card-style print,
- * Pinyon Script for the signature, Inter for reading, JetBrains Mono for data.
+ * Inter for reading, JetBrains Mono for data.
  * Dark only: the shadcn tokens below are set once on :root.
  */
 
@@ -13,7 +13,6 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-montserrat), "Avenir Next", ui-sans-serif, sans-serif;
   --font-display: var(--font-montserrat), "Avenir Next", ui-sans-serif, sans-serif;
-  --font-script: var(--font-pinyon), "Snell Roundhand", cursive;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* shadcn semantic colors */
