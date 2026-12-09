@@ -39,6 +39,18 @@ export type PrivateCard = {
 
 export const CARD_PATH = "/card";
 
+/**
+ * The current work email is public, so it lives here rather than in CARD_DATA. It always comes
+ * first (preferred), and replaces any work email left in CARD_DATA from a previous job.
+ */
+export const WORK_EMAIL: PrivateEmail = {
+  label: "FPT Software",
+  address: "MinhVTQ@fpt.com",
+  logo: "fpt",
+  vcardType: "INTERNET,WORK,PREF",
+};
+const WORK_LOGOS: PrivateEmail["logo"][] = ["newera", "fpt"];
+
 export function hasPrivateCard(): boolean {
   return Boolean(process.env.CARD_DATA?.trim());
 }
@@ -53,6 +65,7 @@ export function getPrivateCard(): PrivateCard {
   if (!data.birthday || !data.zalo?.qrPayload || !Array.isArray(data.payments) || !Array.isArray(data.emails)) {
     throw new Error("CARD_DATA is missing required fields (see .env.example)");
   }
+  data.emails = [WORK_EMAIL, ...data.emails.filter((e) => !WORK_LOGOS.includes(e.logo))];
   cached = data;
   return data;
 }

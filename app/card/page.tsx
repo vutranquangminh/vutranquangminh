@@ -56,7 +56,7 @@ const BRAND: Record<SocialIcon, React.ComponentType<{ className?: string; weight
   telegram: TelegramLogoIcon,
 };
 
-const EMAIL_LOGO: Record<string, string> = { fpt: "/assets/logos/fpt.svg", newera: "/assets/logos/newera.svg", hcmut: "/assets/logos/hcmut.png" };
+const EMAIL_LOGO: Record<string, string> = { fpt: "/assets/logos/fpt.svg", hcmut: "/assets/logos/hcmut.png" };
 
 /* ------------------------------------------------------------------ building blocks */
 
