@@ -16,6 +16,7 @@ import {
   TiktokLogoIcon,
   WhatsappLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
+import AvatarPreview from "@/app/components/AvatarPreview";
 import PlatinumCard from "@/app/components/PlatinumCard";
 import { OfflineSupport, PayButton, PayProvider, SaveContactButton, ZaloButton, type PayAccountView } from "@/app/components/card/interactive";
 import { ZALO_PATH } from "@/app/components/card/icons";
@@ -145,14 +146,7 @@ export default async function ContactCardPage() {
           <header className="flex flex-col gap-5">
             <PlatinumCard dateLabel={["BORN", "ON"]} dateValue={displayDate(card.birthday)} />
             <div className="flex items-center gap-3.5 px-0.5">
-              <Image
-                src="/assets/avatar.jpg"
-                alt={`Portrait of ${profile.name}`}
-                width={56}
-                height={56}
-                priority
-                className="size-14 rounded-full object-cover shadow-[0_0_0_1px_#3a3a40,0_0_0_3px_var(--background),0_0_0_4px_#2c2c31]"
-              />
+              <AvatarPreview size={56} subtitle="Software Engineer @ FPT Software" className="size-14 shadow-[0_0_0_1px_#3a3a40,0_0_0_3px_var(--background),0_0_0_4px_#2c2c31]" />
               <div className="min-w-0">
                 <h1 className="text-[clamp(20px,5.8vw,24px)] leading-tight font-semibold tracking-tight text-balance">{profile.name}</h1>
                 <p className="text-sm text-muted-foreground">

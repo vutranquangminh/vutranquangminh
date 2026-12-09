@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import PlatinumCard from "@/app/components/PlatinumCard";
+import AvatarPreview from "@/app/components/AvatarPreview";
 import { Button } from "@/components/ui/button";
 import { profile, stats } from "@/app/data/profile";
 
@@ -9,7 +9,7 @@ export default function Hero() {
     <section id="top" className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-32 pb-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pt-40 lg:pb-28">
       <div className="min-w-0">
         <div className="flex items-center gap-3">
-          <Image src="/assets/avatar.jpg" alt={`Portrait of ${profile.name}`} width={44} height={44} priority className="size-11 rounded-full object-cover ring-1 ring-line-strong" />
+          <AvatarPreview size={44} className="size-11 ring-1 ring-line-strong" />
           <p className="eyebrow">{profile.title} · Ho Chi Minh City</p>
         </div>
 
