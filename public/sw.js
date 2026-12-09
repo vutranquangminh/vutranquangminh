@@ -8,7 +8,7 @@
  *
  * Bump VERSION when you rename or remove files in PRECACHE.
  */
-const VERSION = 'v6'; // v6: drop caches poisoned by the ignoreSearch image bug
+const VERSION = 'v7'; // v7: new portrait (avatar.jpg replaced in place)
 const CACHE = `nfc-card-${VERSION}`;
 const PRECACHE = [
   '/',
