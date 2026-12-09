@@ -31,7 +31,7 @@ export const socialLinks: SocialLink[] = [
   { name: "GitHub", value: "vutranquangminh", href: profile.github, icon: "github", vcardProfile: "github" },
   { name: "LinkedIn", value: "in/vutranquangminh", href: profile.linkedin, icon: "linkedin", color: "#0a66c2", vcardProfile: "linkedin" },
   { name: "Facebook", value: "vutranquangminh.dev", href: "https://www.facebook.com/vutranquangminh.dev/", icon: "facebook", color: "#0866ff", vcardProfile: "facebook" },
-  { name: "Instagram", value: "@vtqminh.dev", href: "https://www.instagram.com/vtqminh.dev/", icon: "instagram", color: "#e4405f", vcardProfile: "instagram" },
-  { name: "Threads", value: "@vtqminh.dev", href: "https://www.threads.com/@vtqminh.dev", icon: "threads" },
-  { name: "TikTok", value: "@vtqminh.dev", href: "https://www.tiktok.com/@vtqminh.dev", icon: "tiktok", vcardProfile: "tiktok" },
+  { name: "Instagram", value: "@vutranquangminh.dev", href: "https://www.instagram.com/vutranquangminh.dev/", icon: "instagram", color: "#e4405f", vcardProfile: "instagram" },
+  { name: "Threads", value: "@vutranquangminh.dev", href: "https://www.threads.com/@vutranquangminh.dev", icon: "threads" },
+  { name: "TikTok", value: "@vutranquangminh.dev", href: "https://www.tiktok.com/@vutranquangminh.dev", icon: "tiktok", vcardProfile: "tiktok" },
 ];
