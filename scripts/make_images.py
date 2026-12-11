@@ -7,12 +7,14 @@ Usage (from the repo root; needs Pillow):
 
 Inputs:  public/assets/avatar.jpg and the QR payloads below.
 Outputs: public/assets/{icons,widget}/*.png, public/assets/og.png,
-         docs/readme/banner.png (GitHub profile README header)
+         docs/readme/banner.svg (animated GitHub profile README header) and banner.png (static copy)
          (widget art is built from public/assets/logos/vietcombank-full.png and vietcombank-emblem.png)
 
 QR codes are not generated here: they contain private data and are rendered by the site at build
 time from the CARD_DATA environment variable (lib/qr.ts).
 """
+import base64
+import io
 import pathlib
 import re
 import tempfile
@@ -147,34 +149,90 @@ def make_og(avatar: Image.Image, fonts: dict) -> Image.Image:
     return og
 
 
-def make_readme_banner(avatar: Image.Image, fonts: dict) -> Image.Image:
-    """Header for the GitHub profile README: the contact card beside name and headline."""
-    font = lambda key, size: ImageFont.truetype(fonts[key], size)
-    W, H = 1280, 520
+README_W, README_H = 1280, 520
+
+
+def readme_banner_layers(avatar: Image.Image, fonts: dict, scale: int = 1):
+    """Pieces of the README header at `scale`x: background with the text, card shadow, card, and the card's top-left."""
+    font = lambda key, size: ImageFont.truetype(fonts[key], int(size * scale))
+    k = lambda v: int(v * scale)
+    W, H = k(README_W), k(README_H)
     banner = Image.new("RGB", (W, H), BG_PLATINUM)
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse((-200, -420, 1480, 230), fill=(38, 38, 43, 255))
-    glow = glow.filter(ImageFilter.GaussianBlur(120))
+    ImageDraw.Draw(glow).ellipse((k(-200), k(-420), k(1480), k(230)), fill=(38, 38, 43, 255))
+    glow = glow.filter(ImageFilter.GaussianBlur(k(120)))
     banner.paste(glow, (0, 0), glow)
 
-    card = make_card(avatar, fonts, 600)
-    shadow = Image.new("RGBA", (card.width + 120, card.height + 120), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle((60, 80, card.width + 60, card.height + 80), radius=30, fill=(0, 0, 0, 210))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(28))
-    cy = (H - card.height) // 2
-    banner.paste(shadow, (20, cy - 50), shadow)
-    banner.paste(card, (80, cy), card)
+    card = make_card(avatar, fonts, k(600))
+    shadow = Image.new("RGBA", (card.width + k(120), card.height + k(120)), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle((k(60), k(80), card.width + k(60), card.height + k(80)), radius=k(30), fill=(0, 0, 0, 210))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(k(28)))
+    card_xy = (k(80), (H - card.height) // 2)
 
     d = ImageDraw.Draw(banner)
-    x = 760
-    small = font("Montserrat 500", 15)
-    tracked_text(d, (x, 150), "FULL STACK ENGINEER", small, (143, 143, 150), 0.24)
-    d.text((x, 182), "Vũ Trần", font=font("Inter 600", 54), fill=(236, 236, 238))
-    d.text((x, 244), "Quang Minh", font=font("Inter 600", 54), fill=(236, 236, 238))
-    d.text((x, 322), "AI systems · Edge-to-cloud · Multi-LLM & RAG", font=font("Montserrat 300", 20), fill=(200, 200, 205))
-    d.line((x, 376, 1200, 376), fill=(38, 38, 42), width=2)
-    tracked_text(d, (x, 396), "HO CHI MINH CITY", font("Montserrat 500", 13), (120, 120, 127), 0.18)
+    x = k(760)
+    tracked_text(d, (x, k(150)), "FULL STACK ENGINEER", font("Montserrat 500", 15), (143, 143, 150), 0.24)
+    d.text((x, k(182)), "Vũ Trần", font=font("Inter 600", 54), fill=(236, 236, 238))
+    d.text((x, k(244)), "Quang Minh", font=font("Inter 600", 54), fill=(236, 236, 238))
+    d.text((x, k(322)), "AI systems · Edge-to-cloud · Multi-LLM & RAG", font=font("Montserrat 300", 20), fill=(200, 200, 205))
+    d.line((x, k(376), k(1200), k(376)), fill=(38, 38, 42), width=k(2))
+    tracked_text(d, (x, k(396)), "HO CHI MINH CITY", font("Montserrat 500", 13), (120, 120, 127), 0.18)
+    return banner, shadow, card, card_xy
+
+
+def make_readme_banner(avatar: Image.Image, fonts: dict) -> Image.Image:
+    """Static header for the GitHub profile README: the contact card beside name and headline."""
+    banner, shadow, card, (cx, cy) = readme_banner_layers(avatar, fonts)
+    banner.paste(shadow, (cx - 60, cy - 50), shadow)
+    banner.paste(card, (cx, cy), card)
     return banner
+
+
+def png_data_uri(img: Image.Image) -> str:
+    buf = io.BytesIO()
+    img.save(buf, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def make_readme_banner_svg(avatar: Image.Image, fonts: dict) -> str:
+    """Animated header: the card floats and a light sweeps across it. Rendered at 2x for sharp text.
+
+    GitHub shows SVGs in <img>, which runs CSS animations but loads nothing external, so every
+    layer is an embedded PNG. Motion stops for visitors who ask for reduced motion.
+    """
+    s = 2
+    banner, shadow, card, (cx, cy) = readme_banner_layers(avatar, fonts, s)
+    cw, ch = card.width // s, card.height // s
+    x, y = cx // s, cy // s
+    r = int(4.4 * cw / 100)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {README_W} {README_H}" width="{README_W}" height="{README_H}" role="img" aria-label="Vũ Trần Quang Minh, Full Stack Engineer">
+  <style>
+    .float {{ animation: float 7s ease-in-out infinite; }}
+    .shadow {{ animation: shadow 7s ease-in-out infinite; transform-origin: {x + cw / 2}px {y + ch}px; }}
+    .shine {{ animation: shine 6s cubic-bezier(.4, 0, .2, 1) infinite; }}
+    @keyframes float {{ 0%, 100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-9px); }} }}
+    @keyframes shadow {{ 0%, 100% {{ opacity: 1; transform: scale(1); }} 50% {{ opacity: .75; transform: scale(.97); }} }}
+    @keyframes shine {{ 0% {{ transform: translateX(-60px); }} 45%, 100% {{ transform: translateX({cw + 160}px); }} }}
+    @media (prefers-reduced-motion: reduce) {{ .float, .shadow, .shine {{ animation: none; }} .shine {{ opacity: 0; }} }}
+  </style>
+  <defs>
+    <clipPath id="card"><rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="{r}"/></clipPath>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <image href="{png_data_uri(banner)}" width="{README_W}" height="{README_H}"/>
+  <image class="shadow" href="{png_data_uri(shadow)}" x="{x - 60}" y="{y - 50}" width="{shadow.width // s}" height="{shadow.height // s}"/>
+  <g class="float">
+    <image href="{png_data_uri(card)}" x="{x}" y="{y}" width="{cw}" height="{ch}"/>
+    <g clip-path="url(#card)">
+      <polygon class="shine" points="{x - 80},{y} {x + 140},{y} {x},{y + ch} {x - 220},{y + ch}" fill="url(#light)"/>
+    </g>
+  </g>
+</svg>
+"""
 
 
 # --- Vietcombank widget art ------------------------------------------------------------------
@@ -307,9 +365,10 @@ def main() -> None:
         readme_dir = ROOT / "docs" / "readme"
         readme_dir.mkdir(parents=True, exist_ok=True)
         make_readme_banner(avatar, fonts).save(readme_dir / "banner.png", optimize=True)
+        (readme_dir / "banner.svg").write_text(make_readme_banner_svg(avatar, fonts))
 
     make_widget_art()
-    print("Wrote public/assets/{icons,widget}/*.png, public/assets/og.png and docs/readme/banner.png")
+    print("Wrote public/assets/{icons,widget}/*.png, public/assets/og.png and docs/readme/banner.{png,svg}")
 
 
 if __name__ == "__main__":

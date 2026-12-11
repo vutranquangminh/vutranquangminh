@@ -1,6 +1,6 @@
 <div align="center">
 
-<img alt="Vũ Trần Quang Minh, Full Stack Engineer" src="docs/readme/banner.png" width="100%">
+<img alt="Vũ Trần Quang Minh, Full Stack Engineer" src="docs/readme/banner.svg" width="100%">
 
 [![Typing introduction](https://readme-typing-svg.demolab.com?font=Montserrat&weight=300&size=19&duration=2800&pause=900&color=D6D6DB&center=true&vCenter=true&repeat=true&width=780&lines=Architecting+secure+%26+high-concurrency+distributed+systems;Building+production+multi-LLM+%26+RAG+pipelines;Engineering+seamless+edge-to-cloud+experiences)](https://github.com/vutranquangminh)
 
